@@ -1,43 +1,51 @@
-# Méthode Claude Code — Jarvis perso
+# Méthode Jarvis : Claude Code au quotidien
 
-Kit de départ extrait d'un workspace Claude Code utilisé au quotidien depuis plusieurs mois. Pas un
-produit fini : une base méthodologique à copier puis personnaliser.
+La façon dont je fais tourner mon Jarvis (Claude Code) tous les jours depuis des mois : le rythme
+d'une session, les commandes, une mémoire qui tient dans la durée, et tout ce qui évite de cramer
+ses tokens. Rien de magique : des réflexes, quelques fichiers bien placés, et des commandes qui
+font le travail ingrat à ta place.
 
-## Ce qu'il y a dedans
+## Installation (5 minutes)
 
-- **`CLAUDE.md`** : template annoté. C'est le fichier chargé automatiquement à chaque session Claude
-  Code — calibration (qui tu es, comment Claude doit t'aider) + règles d'efficacité tokens + posture
-  "expert du domaine" + architecture cerveau/mémoire. Sections `Qui je suis` / `Comment tu dois
-  m'aider` sont à remplir avec TON contexte.
-- **`.claude/commands/`** : commandes perso (`/prime`, `/commit`, `/push`, `/update`) — voir le détail
-  de chacune dans son fichier.
-- **`.claude/skills/`** :
-  - `skill-creator` : pour créer/auditer/benchmarker tes propres skills
-  - `audit-workspace` : auto-diagnostic périodique du système (rapport seulement, jamais d'action
-    sans validation)
-  - `grill-me` : interroge à fond avant une décision floue ou importante, une question à la fois
-- **`codex/`** :
-  - `CODEX-ia-exemple.md` : exemple réel de "codex de domaine" — un fichier de connaissance
-    cumulative sur un sujet, jamais chargé en contexte automatiquement, lu à la demande. Sert de
-    modèle pour créer tes propres codex (dev, produit, growth, musique...).
-  - `GUIDE-ecriture-skills.md` : doctrine pour écrire de bons skills Claude Code (invocation,
-    hiérarchie de l'information, completion criteria, failure modes). À lire avant de créer/refondre
-    un skill.
+Ouvre ton workspace dans VS Code, lance Claude Code (**en Sonnet**, ça suffit : `/model sonnet`)
+et colle :
 
-## L'idée centrale : cerveau vs mémoire
+```
+Installe la méthode https://github.com/contactromanceagency-fr/jarvis-methode-claude-code en suivant son INSTALL.md
+```
 
-Deux étages, à ne jamais mélanger :
+Ton Claude récupère le kit, regarde ce que tu as déjà, te pose 4 questions (prénom, projets,
+domaines, objectifs) et **te demande avant de toucher à un fichier existant**. Marche sous Windows
+et sur Mac.
 
-- **Cerveau** (chargé à chaque session) = `CLAUDE.md` + `context/` + l'index de ta mémoire. Doit
-  rester léger et à jour : calibration + pointeurs, jamais de savoir métier détaillé.
-- **Mémoire profonde** (jamais chargée automatiquement) = `codex/`. Riche, cumulative, lue à la
-  demande. Un pointeur d'1 ligne dans le cerveau suffit à la faire resurgir au bon moment.
+Ensuite, **lis [`METHODE.md`](METHODE.md) une fois en entier** (20 min). C'est là qu'est tout le
+pourquoi.
 
-Détail complet dans `CLAUDE.md` section "Cerveau vs Mémoire".
+## Le rythme
 
-## Pour démarrer
+```
+/prime  →  une tâche par conversation  →  /commit  →  /push
+```
 
-1. Copie ce dossier comme base de ton propre workspace Claude Code
-2. Remplis les sections `Qui je suis` / `Comment tu dois m'aider` dans `CLAUDE.md`
-3. Lance `/prime` en début de session, `/commit` + `/push` pour sauvegarder ton travail
-4. Crée ton premier codex dans `codex/` dès que tu accumules du savoir sur un domaine récurrent
+| Moment | Tu tapes | Pourquoi |
+|---|---|---|
+| Tu arrives | `/prime` | Claude te résume la dernière session et ce qui reste à faire |
+| Nouveau sujet | `/clear` | Repartir de zéro coûte moins cher et donne de meilleures réponses |
+| Tâche qui s'allonge | `/compact` | Claude résume et repart léger sans perdre le fil |
+| Grosse décision | « grill me » | Il t'interroge une question à la fois avant d'agir |
+| Tu t'absentes, il bosse | `/caffeine 3h` | Le PC ne s'endort pas en plein travail |
+| Tu pars | `/commit` puis `/push` | Il met à jour sa mémoire tout seul, puis sauvegarde sur GitHub |
+
+## Dans le repo
+
+| Fichier | Pour qui | C'est quoi |
+|---|---|---|
+| [`METHODE.md`](METHODE.md) | toi | Le guide complet : architecture, contexte, tokens, nos vrais chiffres d'usage, nos erreurs |
+| [`INSTALL.md`](INSTALL.md) | ton Claude | La procédure d'installation |
+| `template/` | ton Claude | CLAUDE.md, HISTORY, OBJECTIFS, MEMO et un codex de départ, à fusionner chez toi |
+| `.claude/commands/` | toi | `/prime`, `/commit`, `/push`, `/caffeine` |
+| `.claude/skills/` | Claude | `grill-me`, `audit-workspace`, `skill-creator` |
+| `.claude/hooks/codex-router.py` | Claude | Lui rappelle de relire tes notes de pro quand tu parles d'un domaine |
+| `.claude/scripts/anti-veille.ps1` | `/caffeine` | L'équivalent Windows de `caffeinate` |
+| `extras/statusline.py` | toi | Barre du bas : modèle, contexte utilisé, limites 5 h et 7 jours |
+| `codex/GUIDE-ecriture-skills.md` | Claude | Comment écrire un skill qui se déclenche et fait le job |

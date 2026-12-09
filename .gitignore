@@ -1,5 +1,12 @@
+.DS_Store
 __pycache__/
 *.pyc
-.DS_Store
+venv/
+node_modules/
 .env
+.env.*
 .claude/settings.local.json
+*.mp4
+*.mov
+*.wav
+output/

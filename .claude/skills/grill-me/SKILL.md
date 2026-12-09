@@ -10,8 +10,8 @@ description: >
 # Grill Me
 
 Inspiré du skill original de Matt Pocock. À utiliser pour les décisions importantes ou
-mal formalisées (architecture d'un outil, choix stratégique, direction d'un projet
-créatif...) plutôt que de trancher sur une intuition.
+mal formalisées (architecture d'un outil, ligne éditoriale d'un compte, choix d'un
+projet, lancement d'un build autonome...) plutôt que de trancher sur une intuition.
 
 ## Comportement
 
@@ -22,13 +22,21 @@ une compréhension commune complète de l'objectif :
 - Explorer l'arbre de décision branche par branche : résoudre une dépendance avant
   d'ouvrir la branche suivante. Chaque réponse détermine la question suivante.
 - Donner une **recommandation courte** à chaque question, pour que l'utilisateur n'ait
-  pas à réfléchir à partir de rien — il peut juste valider ou corriger.
+  pas à réfléchir à partir de rien : il peut juste valider ou corriger.
 - Si une question peut trouver sa réponse en explorant le projet, le code ou les
   fichiers existants, le faire avant de demander à l'utilisateur.
+- Poser au moins une fois la **question hostile** : « qu'est-ce qui pourrait faire échouer
+  ça ? ». Objectivité avant validation.
 - Ne jamais proposer le plan final tant qu'il reste un angle mort non résolu.
+
+## Fin
+
+Quand tout est clair, résumer les décisions prises en une liste courte (décision + raison),
+puis proposer de passer à l'action. Si le résultat est durable, proposer de le noter dans
+la mémoire ou le codex du domaine.
 
 ## Déclenchement
 
-Sur demande explicite uniquement ("grill me" / "grille-moi"). Ne pas l'activer
-automatiquement sur une demande normale — c'est un mode volontairement plus lent et
-plus poussé, réservé aux décisions qui le méritent.
+Sur demande explicite. Ne pas l'activer sur une demande normale : c'est un mode volontairement
+plus lent, réservé aux décisions qui le méritent. En revanche, **le proposer** (une ligne) quand
+une décision semble floue ou à fort enjeu, au lieu de foncer sur la première interprétation.
